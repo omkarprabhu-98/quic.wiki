@@ -1,4 +1,4 @@
-# Weekly Schedule
+### Weekly Plan
 
 Week | Work |
 -----|------ |
