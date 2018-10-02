@@ -1,5 +1,5 @@
-# QUIC Protocol
+### Quick UDP Internet Connections Protocol
 
 * About QUIC
-* Weekly Plan
+* Schedule
 
