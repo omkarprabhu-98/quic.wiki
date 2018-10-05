@@ -22,16 +22,23 @@ QUIC protocol runs over UDP. Hence, the most significant issue is how can the pr
 
 #### Challenges faced 
 
-*1) Assigning sequence numbers: *
+**1) Assigning sequence numbers:**
 
-*2) Presence of Middle Boxes such as NAT: *
+The protocol aims to use CID(Connection Identifier, its 
+
+**2) Presence of Middle Boxes such as NAT:**
 
 In case of TCP if NAT wants to stop providing support for TCP connections then it can send a tear down connection request by TCP reset to both ends.
 
-However, in the case of UDP as no connections are involved NAT port unbinding can take place without any specific notifications. So an additional packet send by the sender will  trigger a dynamic but different port number instantiated for the sender. This is problematic as QUIC relies on understanding traffic of the same connection between sender and receiver.  
+However, in the case of UDP as no connections are involved NAT port unbinding can take place without any specific notifications. So an additional packet send by the sender will  trigger a dynamic but different port number instantiated for the sender. This is problematic as QUIC relies on understanding traffic of the same connection between sender and receiver for congestion control.
 
+*From server's point of view:* If port unbinding takes place then it's unknowingly sending data to a black hole which never receives the sender. Moreover TCP GET request usually take 60 seconds on an average for response. So, NAT might be unbinding ports due to idleness which is undesired due to aforementioned problems.
 
-*3) *
+Hence the protocol aims to use the UPnP(Plug and Play Protocol) to bypass the services of NAT.
+
+Another remedy is to make the client send additional traffic to the existing NAT port binding so that NAT does not unbind the port. This is called as Proactive establishing of port binding and it is a very expensive procedure.
+
+**3)**
 
 
 
