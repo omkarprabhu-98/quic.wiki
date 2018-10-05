@@ -9,6 +9,5 @@ Key features of QUIC over existing TCP+TLS+HTTP2 include:
 * Connection migration
 
 References
-* https://docs.google.com/document/d/1RNHkx_VvKWyWg6Lr8SZ-saqsQx7rFV-ev2jRF
-UoVD34/edit
+* https://docs.google.com/document/d/1RNHkx_VvKWyWg6Lr8SZ-saqsQx7rFV-ev2jRFUoVD34/edit
 * https://www.chromium.org/quic
