@@ -22,9 +22,9 @@ QUIC protocol runs over UDP. Hence, the most significant issue is how can the pr
 
 #### Challenges faced 
 
-**1) Assigning sequence numbers:**
+**1) Identify unique connections in absence of connections:**
 
-The protocol aims to use CID(Connection Identifier, its 
+The protocol aims to use CID(Connection Identifier, its 64 bits) that is universally unique. The CID is usually present in the first UDP packet that signifies the start of the stream of packets for that connection and the same CID appears implicitly or explicitly in the successive packets in that connection. Hence, packets that belong to the same connection can be identified.
 
 **2) Presence of Middle Boxes such as NAT:**
 
@@ -38,7 +38,7 @@ Hence the protocol aims to use the UPnP(Plug and Play Protocol) to bypass the se
 
 Another remedy is to make the client send additional traffic to the existing NAT port binding so that NAT does not unbind the port. This is called as Proactive establishing of port binding and it is a very expensive procedure.
 
-**3)**
+**3) **
 
 
 
