@@ -16,7 +16,7 @@ SPDY - multiplexed stream protocol currently over TCP with
 * reduced latency -> send requests as soon as possible (don't wait for the previous GET to finish is possible)
 * reduce bandwidth utilization -> compress out redundant traffic
 
-Problems:
+#### Problems:
 1. Single packet delay induces head of line blocking of the stream - TCP only provides a single serialized stream interface, a delay of only one packet causes the entire set of SPDY streams to pause
 2. DOUBT
 3. [TLS](https://hpbn.co/transport-layer-security-tls/) resumption delay - TLS handshake takes 1RTT additional before data transfer. This delay is due to the implementation of TCP and not required for additional security
@@ -46,3 +46,25 @@ Problems:
 * Goal 5: QUIC should provide a TCP friendly and compatible protocol as TCP's congestion control is widely deployed. Improvements are expected in agility and notification because of multiple streams DOUBT should which should be adjusted based on overall losses to the multiplexed stream.
 * Goal 6: DOUBT
 * Goal 7,8,9,10: Doubt
+
+### Why not use SCTP over DTLS?
+[SCTP](https://tools.ietf.org/html/rfc4960) provides stream multiplexing. [DTLS]() provides SSL quality security over UDP
+
+#### Problems
+1. Connection Establishment of SCTP over DTLS: 
+
+QUIC believes to have 0 RTT in connection re-establishment. SCTP and DTLS are layered and thus on top of each other and their connection latencies will hence add up. The [draft](https://tools.ietf.org/html/draft-tuexen-tsvwg-sctp-dtls-encaps-00) states that a STLS connection must be established before SCTP can be set up (as the cryptographic negotiations should be made before any data transfer for security of the channel packets).
+
+* SCTP requires 1RTT prior to data transfer (section 5 in the RFC) 
+* DTLS modelled after TLS (has 2 RTT HELLO exchange) has 3 RTT which compares to TLS (2 RTT HELLO) + TCP Connection RTT
+Thus a total of 4 RTT required to establish SCTP over DTLS.
+
+But we expect QUIC- DOUBT. Reduction of latency in SCTP + DTLS may be possible with major changes and merging the two protocols
+
+2. Efficient Utilization of Bandwidth for SCTP over DTLS:
+
+Layering of these two protocols makes it difficult to utilize bandwidth efficiently. SCTP converts data to packets and DTLS requires to transport, distinctive packet information in the form of cryptographic initialization vectors (arbitrary numbers that can be used along with a secret key for data encryption/decryption), used for decryption of packets. With QUIC, an intergrated protocol it can utilize the sequencing information for the stream protocol to be used as basis for initialization vector for packet decryption. Thus saving packet overhead and increasing packet efficiency.
+
+3. Packet Loss Retransmission Latency:
+
+Goal 3ii suggests FEC implementation to avoid/reduce retransmissions. Neither DTLS nor SCTP have provisions for it currently. There are some effort to add it beneath SCTP, so its possible but it would have complications of its own
