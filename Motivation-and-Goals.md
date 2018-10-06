@@ -56,7 +56,7 @@ SPDY - multiplexed stream protocol currently over TCP with
 QUIC believes to have 0 RTT in connection re-establishment. SCTP and DTLS are layered and thus on top of each other and their connection latencies will hence add up. The [draft](https://tools.ietf.org/html/draft-tuexen-tsvwg-sctp-dtls-encaps-00) states that a STLS connection must be established before SCTP can be set up (as the cryptographic negotiations should be made before any data transfer for security of the channel packets).
 
 * SCTP requires 1RTT prior to data transfer (section 5 in the RFC) 
-* DTLS modelled after TLS (has 2 RTT HELLO exchange) has 3 RTT which compares to TLS (2 RTT HELLO) + TCP Connection RTT
+* DTLS modelled after TLS (has [2 RTT HELLO exchange](https://hpbn.co/transport-layer-security-tls/)) has 3 RTT which compares to TLS (2 RTT HELLO) + TCP Connection RTT
 Thus a total of 4 RTT required to establish SCTP over DTLS.
 
 But we expect QUIC- DOUBT. Reduction of latency in SCTP + DTLS may be possible with major changes and merging the two protocols
