@@ -52,7 +52,36 @@ The client will maintain a corresponding timer, and will be alerted when the tim
 The client will then ACK/NAK that probe packets arrival in step-1 to revitalize the NAT binding.
 
 NAK: Indicates a message to shorten timeout interval in both sides
+
 ACK: Indicates a message to potentially lengthen the timeout interval.
+
+
+**Packet Fragmentation**
+
+TCP has MSS(Maximum Segment Size) as part of the protocol to ensure that the segments from TL when encapsulated with headers of Link Layer and Network Layer do not exceed the MTU unit length.
+
+However, UDP segments may exceed the MTU length and will be fragmented at the IP level.
+
+*Key points to be noted during Fragmentation:*
+
+1) The initial packet will hold the UDP source,target and the CID.
+2)However the remaining packets will be devoid of such identification.
+3)So, the IP layer will introduce an identification field at its own level which is usually 16 bits in length.
+
+**NOTE:**(DOUBT: Why square root)
+
+As the fragment numbers are 16 bits, there exists 2^16 unique fragment numbers to identify one connection. Hence, if window size of sender and receiver exceeds 256 there is possibility of collision of two or more packets from the **same** connection stream in the receiving end.
+
+Even if window size is less than 256 there is possibility of collision of two or more packets from **different** connections as the NAT router may direct a collection of separate connections towards a single server IP address.
+
+**Solution:**
+
+1)Packets that are miss-assembled will be detected as garbled by an authentication hash.  **As a result, reassembly errors cannot cause protocol errors that are any worse than discarding the packets that might be fragmented.**
+
+
+
+
+
 
 
 
