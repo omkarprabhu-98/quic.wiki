@@ -65,7 +65,9 @@ However, UDP segments may exceed the MTU length and will be fragmented at the IP
 *Key points to be noted during Fragmentation:*
 
 1) The initial packet will hold the UDP source,target and the CID.
+
 2)However the remaining packets will be devoid of such identification.
+
 3)So, the IP layer will introduce an identification field at its own level which is usually 16 bits in length.
 
 **NOTE:**(DOUBT: Why square root)
