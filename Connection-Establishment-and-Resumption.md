@@ -1,5 +1,10 @@
 For minimizing startup latency and to use the first contact also for data response, the very first packets sent over QUIC include session negotiation information along will one or more requests. QUIC is designed to guess or assume that the client has: 
 * acceptable cryptographic credentials needed for at least the encryption of this request 
-* connection credentials such that anti-[DDOS](https://insights.sei.cmu.edu/sei_blog/2016/11/distributed-denial-of-service-attacks-four-best-practices-for-prevention-and-response.html) challenge (SYN Cookies and RST Cookies given https://www.incapsula.com/ddos/attack-glossary/syn-flood.html)  is not needed which amounts to additional 1RTT
+* connection credentials such that anti-[DDoS](https://insights.sei.cmu.edu/sei_blog/2016/11/distributed-denial-of-service-attacks-four-best-practices-for-prevention-and-response.html) challenge (SYN Cookies and RST Cookies given https://www.incapsula.com/ddos/attack-glossary/syn-flood.html)  is not needed which amounts to additional 1RTT
 * DOUBT
 If the server declines to accept credentials, additional negotiations which require RTT, thus making it similar to TCP connection establishment or [SSL HELLO](https://www.ibm.com/support/knowledgecenter/en/SSFKSJ_7.1.0/com.ibm.mq.doc/sy10660_.htm)
+
+### Startup DDoS attacks
+The volume and protocol attacks mentioned [here](https://insights.sei.cmu.edu/sei_blog/2016/11/distributed-denial-of-service-attacks-four-best-practices-for-prevention-and-response.html) can cause a problem to rapid startup as avoiding/detecting them may take additional time. For TCP these are avoided by requiring an extra round trip (by sending a check packets to confirm the address of the client), and utilization of SYN cookies (mentioned above). With [TCP fast open](http://static.googleusercontent.com/media/research.google.com/en/us/pubs/archive/37517.pdf) also evolving TCP to include data in the initial SYN packet but controls for DoS attack (). QUIC should also solve the issue of expiration of connection credentials and also look into other ways to avoid replay attacks using the connection credentials - DOUBT.
+The TCP fast open also includes falling back the original 3-way handshake for connection establishment if attack is detected or server is overloaded.
+ 
