@@ -36,9 +36,27 @@ However, in the case of UDP as no connections are involved NAT port unbinding ca
 
 Hence the protocol aims to use the UPnP(Plug and Play Protocol) to bypass the services of NAT.
 
-Another remedy is to make the client send additional traffic to the existing NAT port binding so that NAT does not unbind the port. This is called as Proactive establishing of port binding and it is a very expensive procedure.
+Another remedy is to make the client send additional traffic to the existing NAT port binding so that NAT does not unbind the port. This is called as Proactive establishment of port binding and it is a very expensive procedure.
 
-**3) **
+DOUBT: resetting table entry expiration time
+
+**3)Monitoring effectiveness of the keep alives:**
+
+*Step 1:*
+The server sends a keep-alive probe after an algorithmically determined idleness period since the last client packet transmission.
+
+*Step 2:*
+The client will maintain a corresponding timer, and will be alerted when the time has expired and some additional time has passed(1 RTT or more).
+
+*Step 3:*
+The client will then ACK/NAK that probe packets arrival in step-1 to revitalize the NAT binding.
+
+NAK: Indicates a message to shorten timeout interval in both sides
+ACK: Indicates a message to potentially lengthen the timeout interval.
+
+
+
+  
 
 
 
