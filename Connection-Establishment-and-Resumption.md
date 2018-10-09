@@ -17,14 +17,20 @@ In order to have a TCP session resumption, the client should store information r
 
 DOUBT
 
-If the key has changed the client will have to re-encrypt and retransmit the intial data. 
+If the key has changed the client will have to re-encrypt and retransmit the initial data. 
 
-The initial flow in a 0 RTT connection is less [forward-secure](https://en.wikipedia.org/wiki/Forward_secrecy), so we assume that the connection will later shift to for subsequent flows on the same connection. This 0 RTT connection establishment should be default but it should also be poossible for the server to ask for a perfectly-forward-secure encryption be used for even the initial traffic.
+The initial flow in a 0 RTT connection is less [forward-secure](https://en.wikipedia.org/wiki/Forward_secrecy), so we assume that the connection will later shift to for subsequent flows on the same connection. This 0 RTT connection establishment should be default but it should also be possible for the server to ask for a perfectly-forward-secure encryption be used for even the initial traffic.
 
-### High level overview of connection scenarios
+### High-level overview of connection scenarios
 Provides an overview of how QUIC connections will typically proceed. The server can select a slower connection establishment when it is heavily loaded or if guessed that it is under a DoS attack.
 
 #### First Ever Connection - 1 RTT, sometimes 2 RTT.
-* Client contacts the server with a initial hello message stating that it has never contacted the server before hence does not know the server's public key. 
+* Client contacts the server with an initial hello message stating that it has never contacted the server before hence does not know the server's public key. 
 * This initial message from the client will fit in a single packet and should pad that packet. By filling  - DOUBT
-* The server reponds with a server certificate which can fit in one packet. Typical size for the certificate 1 - 1.5 KB. 
+* The server responds with a server certificate which can fit in one packet. Typical size for the certificate 1 - 1.5 KB. To minimize size the server only sends the hashed of the [certificate chain](https://knowledge.digicert.com/solution/SO16297.html) rather than all the certificated in the chain thinking that client will be able to decode the hash and then validate the chain. 
+* Also includes what is similar to an [SYN cookie](https://etherealmind.com/tcp-syn-cookies-ddos-defence/) - DOUBT
+* After the client receives the above packet it tries to validate the certificate. The first step is to decode the certificate chain hash - DOUBT
+* Thus after 1 or 2 RTT the client will have an authenticated server certificate and also a short-lived equivalent of a SYN cookie
+Thus the next step is the 0 RTT with the information above
+
+#### Repeat Connection - Usually 0 RTT, sometimes 1 RTT, rarely 2 RTT
