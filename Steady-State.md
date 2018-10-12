@@ -18,6 +18,16 @@ There are two basic types of stream in QUIC. Unidirectional streams carry data i
         and what does a packet mean in a stream in terms of 
         above terminology
 
+* When there is no sufficient data in a stream to fill a packet then frames from more than one stream can be packed into a single packet.
+DOUBT:  Such packing should reduce the packet-count-overhead, and diminish serialization latency.
+
+### SECURITY: TAMPER RESISTANCE, PRIVACY, AUTHENTICITY
+
+* Packets will be protected with AEAD (Authenticated Encryption with Associated Data).
+* Around 8 bytes of authentication overhead will be needed in each packet.
+* **DOUBT:** Each packet needs some initialization vector (IV) bytes of nonce for use in encrypting. The nonce needs to be unique for every packet.
+* **DOUBT:** We should provide support to pad packets to reduce vulnerability to traffic analysis.
+
 
 
 
