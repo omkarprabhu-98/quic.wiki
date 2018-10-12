@@ -28,6 +28,10 @@ DOUBT:  Such packing should reduce the packet-count-overhead, and diminish seria
 * **DOUBT:** Each packet needs some initialization vector (IV) bytes of nonce for use in encrypting. The nonce needs to be unique for every packet.
 * **DOUBT:** We should provide support to pad packets to reduce vulnerability to traffic analysis.
 
+### ISOLATED-PACKET-ENCRYPTION
+
+* In any isolated-packet-encryption mode, QUIC aims to not extend latency due to encryption beyond that which is mandated by a delayed packet.  
+* For example, if decryption of a packet required either the plaintext or ciphertext of some other packet then we would not have an isolated-packet-encryption property.
 
 
 
