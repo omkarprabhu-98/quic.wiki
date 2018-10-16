@@ -34,3 +34,14 @@ Provides an overview of how QUIC connections will typically proceed. The server 
 Thus the next step is the 0 RTT with the information above
 
 #### Repeat Connection - Usually 0 RTT, sometimes 1 RTT, rarely 2 RTT
+For the repeat connection, the client assumes that the server uses the same certificate that was previously validated by the client - DOUBT. The client also holds a proof that states it has control of its IP and port - will be explained later. The proof may also include the SYN cookie described above or TFO cookie (given in the paper of TFO mentioned above).
+
+The client will make the cryptographic hello msg as follows:
+* construct TCP Session Master Secret ()
+* constructed and encrypted proof of control of IP address. Encryption will ensure that any malicious person cannot abuse this information
+* QUIC negotiable item like congestion avoidance algorithm, etc.
+
+This msg is sent in a single packet. After this, the client proceeds to send the data packet which will be encrypted.
+
+When the server receives the cryptographic hello packet, it evaluates its content.
+* If the server certificate is no-longer in use or the negotiation parameters are not acceptable then the server may rejec the contents of the packet and treat this as the "First Ever Connection". Also the data packets which follow this will be discarded as there is no way to decrypt them at the server end.
