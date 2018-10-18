@@ -45,3 +45,11 @@ This msg is sent in a single packet. After this, the client proceeds to send the
 
 When the server receives the cryptographic hello packet, it evaluates its content.
 * If the server certificate is no-longer in use or the negotiation parameters are not acceptable then the server may rejec the contents of the packet and treat this as the "First Ever Connection". Also the data packets which follow this will be discarded as there is no way to decrypt them at the server end.
+* If the public key is acceptable and the hello msg also, then the proof of control of the client IP and port is considered. If the proof of the client IP is sufficient DOUBT then the data packets that follow can be decrypted and acted upon
+
+#### Proof of ownership of client IP address
+For the proof of the client IP to be insufficient if:
+* 
+
+#### Generating proof of ownership of client IP address
+
