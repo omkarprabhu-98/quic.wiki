@@ -26,11 +26,11 @@ SPDY - multiplexed stream protocol currently over TCP with
 1. Complete Deployment in today's internet (middle-boxes allowing packets used by this protocol and runs on client machines without kernel changes)
 2. Reduced head-of-line blocking due to packet loss (Problem 1 for SPDY)
 3. Low latency in round-trip times for
-    1. connection setup/resumption - DOUBT
+    1. connection setup/resumption - To establish 0RTT connection setup explained in later sections
     2. Perform Forward Error Correction (FEC) to reduce retransmission after packet corruption
 4. Improved support for mobile, latency and efficiency (TCP connections are torn down on radio shutdowns, better connection resumption techniques may help here).
 5. Congestion avoidance like TCP but for the single connection of multiplexed streams. Also, individual stream flow control to not overwhelm a slow sink at the receiver by a fast source at the sender.
-6. Privacy assurances similar to TLS but without DOUBT Problem 4. Protocol should be use encryptions/decryptions techniques.
+6. Privacy assurances similar to TLS but without DOUBT Problem 4. The protocol should use encryptions/decryptions techniques.
 7. Support for reliable and safe scaling of resource requirements like buffers, including buffer management to prevent DoS attacks.
 8. Reduced bandwidth consumption and an increased channel status response (single signal of the status of the channel across the streams)
 9. Try to reduce packet count as much as possible without it affecting other goals.
@@ -42,7 +42,7 @@ SPDY - multiplexed stream protocol currently over TCP with
 * Goal 1: Middle-boxes and NAT's today will block any transport based formats other than TCP and UDP. Thus any other evolutionary protocol cannot be considered.
 * Goal 2: Modification by evolving TCP to prevent head-of-line blocking are plausible but cannot be deployed widely until kernel changes take place. Any other significant modifications to TCP may cause the problem mentioned above and may take many years to evolve.
 * Goal 3: Using error corrections for TCP may cause significant changes to it and thus again be slow to deploy worldwide.
-* Goal 4: DOUBT
+* Goal 4: Using QUIC's 0RTT connection setup will greatly benefit users.
 * Goal 5: QUIC should provide a TCP friendly and compatible protocol as TCP's congestion control is widely deployed. Improvements are expected in agility and notification because of multiple streams DOUBT should which should be adjusted based on overall losses to the multiplexed stream.
 * Goal 6: DOUBT
 * Goal 7,8,9,10: Doubt
@@ -59,12 +59,12 @@ QUIC believes to have 0 RTT in connection re-establishment. SCTP and DTLS are la
 * DTLS modelled after TLS (has [2 RTT HELLO exchange](https://hpbn.co/transport-layer-security-tls/)) has 3 RTT which compares to TLS (2 RTT HELLO) + TCP Connection RTT
 Thus a total of 4 RTT required to establish SCTP over DTLS.
 
-But we expect QUIC- DOUBT. Reduction of latency in SCTP + DTLS may be possible with major changes and merging the two protocols
+But we expect QUIC to perform a connection establishment of 0RTT overhead in best case (some factors are needed to be considered for this). Reduction of latency in SCTP + DTLS may be possible with major changes and merging the two protocols
 
 2. Efficient Utilization of Bandwidth for SCTP over DTLS:
 
-Layering of these two protocols makes it difficult to utilize bandwidth efficiently. SCTP converts data to packets and DTLS requires to transport, distinctive packet information in the form of cryptographic initialization vectors (arbitrary numbers that can be used along with a secret key for data encryption/decryption), used for decryption of packets. With QUIC, an intergrated protocol it can utilize the sequencing information for the stream protocol to be used as basis for initialization vector for packet decryption. Thus saving packet overhead and increasing packet efficiency.
+The layering of these two protocols makes it difficult to utilize bandwidth efficiently. SCTP converts data to packets and DTLS requires to transport, distinctive packet information in the form of cryptographic initialization vectors (arbitrary numbers that can be used along with a secret key for data encryption/decryption), used for decryption of packets. With QUIC, an integrated protocol it can utilize the sequencing information for the stream protocol to be used as a basis for initialization vector for packet decryption. Thus saving packet overhead and increasing packet efficiency.
 
 3. Packet Loss Retransmission Latency:
 
-Goal 3ii suggests FEC implementation to avoid/reduce retransmissions. Neither DTLS nor SCTP have provisions for it currently. There are some effort to add it beneath SCTP, so its possible but it would have complications of its own
+Goal 3ii suggests FEC implementation to avoid/reduce retransmissions. Neither DTLS nor SCTP have provisions for it currently. There is some effort to add it beneath SCTP, so its possible but it would have complications of its own
