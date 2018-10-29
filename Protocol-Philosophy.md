@@ -1,5 +1,3 @@
-## Protocol Philosophy
-
 ### Four Phases of the protocol to consider efficiency
 
 **1)Startup**
