@@ -51,7 +51,7 @@ Error correction in the face of packet loss should make use of the fact that a w
 
 * Basic block-level error correcting scheme: is to send N packet payloads, and then send the parity (bit wise sum) of all the payloads.That scheme can be shown to support 1 packet loss error correcting. 
 
-**Advantages of using such a simple parity scheme*
+**Advantages of using such a simple parity scheme**
 * Scalable in terms of redundancy, as a small value of N implies high redundancy (additional bandwidth used), while a large value of N implies reduced redundancy.
 
 * Using a parity system(similar to RAID 6): In this scheme, two parity packets are sent following N data packets, and it can correct for up to 2 packets lost in the N+2 packets transmitted, hence avoiding the need to re-transmit the lost packets. 
