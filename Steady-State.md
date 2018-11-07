@@ -9,12 +9,6 @@ There are two basic types of stream in QUIC. Unidirectional streams carry data i
 
 * Either type of stream can be created by either endpoint, can concurrently send data interleaved with other streams, and can be cancelled.
 * As streams are partitioned into packets, a particular packet's payload should come from only a particular stream so that a single packet loss cannot impede progress of more than one stream.
- DOUBT: We know that streams --> divided into packets and
-        packets -> into ip fragments having unique identifiers 
-        to each fragment. 
-        Does one stream means from one connection
-        and what does a packet mean in a stream in terms of 
-        above terminology
 
 * When there is no sufficient data in a stream to fill a packet then frames from more than one stream can be packed into a single packet.
 DOUBT:  Such packing should reduce the packet-count-overhead, and diminish serialization latency.
