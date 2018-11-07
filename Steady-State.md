@@ -17,13 +17,16 @@ DOUBT:  Such packing should reduce the packet-count-overhead, and diminish seria
 
 * Packets will be protected with AEAD (Authenticated Encryption with Associated Data).
 * Around 8 bytes of authentication overhead will be needed in each packet.
-* **DOUBT:** Each packet needs some initialization vector (IV) bytes of nonce for use in encrypting. The nonce needs to be unique for every packet.
+* Each packet needs some initialization vector (IV) bytes of nonce for use in encrypting. The nonce needs to be unique for every packet. The desirable algorithm is the one that allows nonce to be implemented easily using a simple counter. AEAD algorithm is chosen for this purpose.
+ 
 * **DOUBT:** We should provide support to pad packets to reduce vulnerability to traffic analysis.
 
 ### ISOLATED-PACKET-ENCRYPTION
 
 * In any isolated-packet-encryption mode, QUIC aims to not extend latency due to encryption beyond that which is mandated by a delayed packet.  
 * For example, if decryption of a packet required either the plaintext or ciphertext of some other packet then we would not have an isolated-packet-encryption property.
+
+
 
 
 
