@@ -52,10 +52,26 @@ Error correction in the face of packet loss should make use of the fact that a w
 * Basic block-level error correcting scheme: is to send N packet payloads, and then send the parity (bit wise sum) of all the payloads.That scheme can be shown to support 1 packet loss error correcting. 
 
 **Advantages of using such a simple parity scheme**
-* Scalable in terms of redundancy, as a small value of N implies high redundancy (additional bandwidth used), while a large value of N implies reduced redundancy.
+Scalable in terms of redundancy, as a small value of N implies high redundancy (additional bandwidth used), while a large value of N implies reduced redundancy.
 
 * Using a parity system(similar to RAID 6): In this scheme, two parity packets are sent following N data packets, and it can correct for up to 2 packets lost in the N+2 packets transmitted, hence avoiding the need to re-transmit the lost packets. 
- 
+
+## Pacing To Reduce Packet Loss
+
+QUIC congestion avoidance strategy is based on bandwidth estimation plus pacing. Packet losses can be reduced by controlling the pacing rate is such a way to ensure fairness with TCP protocol as mentioned earlier.
+
+## Re-transmission Recovery From Packet Loss
+
+QUIC models the TCP protocol for re-transmission of packets that cant be corrected using FEC or recovered(when error-recovery limits of the protocol) is by-passed. 
+* Timeouts are used to instigate re-transmissions.
+* ACK's will provide information to the sender regarding available bandwidth.
+
+## Proactive Speculative Re-transmission
+
+
+
+
+
 
 
 
