@@ -68,6 +68,14 @@ QUIC models the TCP protocol for re-transmission of packets that cant be correct
 
 ## Proactive Speculative Re-transmission
 
+**Problem**
+QUIC uses streams to prevent Head of Line Blocking. However, if the initial cryptographic negotiation packets before complete connection establishment phase is lost, then all streams would be blocked.
+
+**Solution**
+QUIC uses pro-active speculative re-transmissions to re-transmit these initial packets even before it receives an evidence of a packet loss. Hence, avoiding blocking. Even if the packet is not lost a duplicate ACK is ignored subsequently.
+
+**Advantage**
+FEC groups in QUIC are transmitted sequentially, while speculative packets can be out of order. This reduces the chance that any correlated packet loss will hamper more than one packet among a set of redundant packets.
 
 
 
