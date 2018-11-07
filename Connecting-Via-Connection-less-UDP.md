@@ -52,8 +52,6 @@ However, UDP segments may exceed the MTU length and will be fragmented at the IP
 
 3)So, the IP layer will introduce an identification field at its own level which is usually 16 bits in length.
 
-**NOTE:**(DOUBT: Why square root)
-
 As the fragment numbers are 16 bits, there exists 2^16 unique fragment numbers to identify one connection. Hence, if window size of sender and receiver exceeds 256 there is possibility of collision of two or more packets from the **same** connection stream in the receiving end.
 
 Even if window size is less than 256 there is possibility of collision of two or more packets from **different** connections as the NAT router may direct a collection of separate connections towards a single server IP address.
