@@ -28,7 +28,7 @@ DOUBT:  Such packing should reduce the packet-count-overhead, and diminish seria
 
 ### Index
 * Packets losses And Buffer Bloat
-    * [Connecting Via Connection less UDP](https://github.com/omkarprabhu-98/quic/wiki/Connecting-Via-Connection-less-UDP)
+    * [Dealing with Packet Loss](https://github.com/omkarprabhu-98/quic/wiki/Packet-Loss)
     * [Connection Establishment and Resumption](https://github.com/omkarprabhu-98/quic/wiki/Connection-Establishment-and-Resumption)
 * [Steady State](https://github.com/omkarprabhu-98/quic/wiki/Steady-State)
 
