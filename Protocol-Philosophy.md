@@ -14,6 +14,8 @@ Consider the scenario where the bandwidth is completely utilized and the buffer 
 
 **4)Idle Departure**
 
+Periods of idleness on a stream may induce either end of the connection to discard some or all state, or induce some middlebox (e.g., NAT router) to discard state. QUIC accounts for each such loss of state, and provide efficient (low latency) methods for continuation.
+
 ### Index
 * Startup
     * [Connecting Via Connection less UDP](https://github.com/omkarprabhu-98/quic/wiki/Connecting-Via-Connection-less-UDP)
