@@ -15,6 +15,10 @@ For shorter streams, redundant information may be added by the protocol to facil
 
 Whereas for larger streams, where serialization latency(Serialization delay is the time it takes for a unit of data, such as a packet, to be serialized for transmission on a narrow serial channel such as a cable. Serialization delay is dependent on size, which means that longer packets experience longer delays over a given network path.) is dominant FEC(Forward Error Correction) redundancy will be eliminated for most packets of the stream.
 
+## Congestion Avoidance
+
+QUIC plans to handle packets losses analogues to the way TCP handles these losses. An addition that QUIC protocol proposes is to use the bandwidth estimator that estimates the available bandwidth of the channel. Then QUIC takes precaution to ensure that pacing packets do not exceed the bandwidth that is predicted by the bandwidth estimator. Hence, obtaining smoother range of bandwidth transmissions rates, and a much faster tracking of available bandwidth.
+
 
 
 
