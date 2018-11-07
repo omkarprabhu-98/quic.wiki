@@ -43,8 +43,23 @@ A malformed or potentially malicious client consistently acknowledges packets, e
 The client should not be allowed to mislead the server by giving a proof to the server of it successfully receiving a packet.
 
 **How does QUIC enforce the above?**
-* **Probabilistic proof of receipt** Each packet will include approximately one bit of entropy. This is an unpredictable bit, which is present in the encrypted payload.Each QUIC ACK, will contain a commutative checksum (i.e., a checksum that is not dependent on the order in which the checksum is created).The checksum will be 8 bits in length, and will include the entropy from all the packets that the receiver asserts it has received.**If a server ever detects a mistaken checksum, it will presume that the cause is a malformed receiver, and will terminate the connection.**
+* **Probabilistic proof of receipt** Each packet will include approximately one bit of entropy. This is an unpredictable bit, which is present in the encrypted payload.Each QUIC ACK, will contain a commutative checksum .The checksum will be 8 bits in length, and will include the entropy from all the packets that the receiver asserts it has received.**If a server ever detects a mistaken checksum, it will presume that the cause is a malformed receiver, and will terminate the connection.**
+
+### Plausible Error Correcting Patterns
+
+Error correction in the face of packet loss should make use of the fact that a whole packet is lost or the whole packet arrives intact.
+
+* Basic block-level error correcting scheme: is to send N packet payloads, and then send the parity (bit wise sum) of all the payloads.That scheme can be shown to support 1 packet loss error correcting. 
+
+**Advantages of using such a simple parity scheme*
+* Scalable in terms of redundancy, as a small value of N implies high redundancy (additional bandwidth used), while a large value of N implies reduced redundancy.
+
+* Using a parity system(similar to RAID 6): In this scheme, two parity packets are sent following N data packets, and it can correct for up to 2 packets lost in the N+2 packets transmitted, hence avoiding the need to re-transmit the lost packets. 
  
+
+
+
+
  
 
 
