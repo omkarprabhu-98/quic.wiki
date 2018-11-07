@@ -19,6 +19,17 @@ Whereas for larger streams, where serialization latency(Serialization delay is t
 
 QUIC plans to handle packets losses analogues to the way TCP handles these losses. An addition that QUIC protocol proposes is to use the bandwidth estimator that estimates the available bandwidth of the channel. Then QUIC takes precaution to ensure that pacing packets do not exceed the bandwidth that is predicted by the bandwidth estimator. Hence, obtaining smoother range of bandwidth transmissions rates, and a much faster tracking of available bandwidth.
 
+However QUIC uses NACK which is explicitly send by the receiver who detects the packet loss to the sender. In response, the transmitter of the packet should change its current rate of transmission. 
+
+**This can be done by**
+* Reducing Congestion windows.
+* Adding additional wait times between paced transmissions of UDP packets.
+
+**How does QUIC ensure fairness while still ensuring lesser packet losses?**
+
+
+
+
 
 
 
