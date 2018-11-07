@@ -27,6 +27,14 @@ However QUIC uses NACK which is explicitly send by the receiver who detects the 
 
 **How does QUIC ensure fairness while still ensuring lesser packet losses?**
 
+The adjustment made to the sender’s transmission rate will be similar to what is performed by TCP. The response should be roughly equivalent,to what would take place in TCP if all multiplexed streams were separate TCP connections, and one of those hypothetical TCP streams received a NACK.
+
+**The goal of this similarity**
+* Is to be “TCP Friendly”. 
+* Not dominate flows (impeding TCP activity)
+* Not relinquishing control (allowing TCP to dominate utilization).
+
+
 
 
 
