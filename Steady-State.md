@@ -26,6 +26,12 @@ DOUBT:  Such packing should reduce the packet-count-overhead, and diminish seria
 * In any isolated-packet-encryption mode, QUIC aims to not extend latency due to encryption beyond that which is mandated by a delayed packet.  
 * For example, if decryption of a packet required either the plaintext or ciphertext of some other packet then we would not have an isolated-packet-encryption property.
 
+### Index
+* Packets losses And Buffer Bloat
+    * [Connecting Via Connection less UDP](https://github.com/omkarprabhu-98/quic/wiki/Connecting-Via-Connection-less-UDP)
+    * [Connection Establishment and Resumption](https://github.com/omkarprabhu-98/quic/wiki/Connection-Establishment-and-Resumption)
+* [Steady State](https://github.com/omkarprabhu-98/quic/wiki/Steady-State)
+
 
 
 
