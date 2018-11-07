@@ -43,15 +43,7 @@ A malformed or potentially malicious client consistently acknowledges packets, e
 The client should not be allowed to mislead the server by giving a proof to the server of it successfully receiving a packet.
 
 **How does QUIC enforce the above?**
-* Probabilistic proof of receipt:
-
-Each packet will include approximately one bit of entropy. This is an unpredictable bit, which is present in the encrypted payload.
-
-Each QUIC ACK, will contain a commutative checksum (i.e., a checksum that is not dependent on the order in which the checksum is created).
-
-The checksum will be 8 bits in length, and will include the entropy from all the packets that the receiver asserts it has received.
-
-**If a server ever detects a mistaken checksum, it will presume that the cause is a malformed receiver, and will terminate the connection.**
+* Probabilistic proof of receipt: Each packet will include approximately one bit of entropy. This is an unpredictable bit, which is present in the encrypted payload.Each QUIC ACK, will contain a commutative checksum (i.e., a checksum that is not dependent on the order in which the checksum is created).The checksum will be 8 bits in length, and will include the entropy from all the packets that the receiver asserts it has received.**If a server ever detects a mistaken checksum, it will presume that the cause is a malformed receiver, and will terminate the connection.**
  
  
 
