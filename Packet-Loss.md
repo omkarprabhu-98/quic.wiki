@@ -2,10 +2,19 @@
 
 As a matter of fact packet losses in the internet on an average sums up to a value of 1-2% of all the packets. The statistics are covered by the experiments carried out by chrome and other browsers. 
 
-** The main causes of packet losses are devoted to the following: **
+**The main causes of packet losses are devoted to the following**
 * Congestion in routers during switching operations.
 * Output buffer sizes are exceeded.
 * Analog factors of the transmission lines, but such losses are negligible.
 
-QUIC employs two mechanisms to deal with packet losses
+**QUIC employs two mechanisms to deal with packet losses**
+* Forward error correction by means of packet level error correcting codes.
+* Lost data re transmissions which are considered costly in some scenarios.
+
+For shorter streams, redundant information may be added by the protocol to facilitate error correction, and reduce the need for re-transmission.
+
+Whereas for larger streams, where serialization latency(Serialization delay is the time it takes for a unit of data, such as a packet, to be serialized for transmission on a narrow serial channel such as a cable. Serialization delay is dependent on size, which means that longer packets experience longer delays over a given network path.) is dominant FEC(Forward Error Correction) redundancy will be eliminated for most packets of the stream.
+
+
+
 
