@@ -15,7 +15,7 @@ For shorter streams, redundant information may be added by the protocol to facil
 
 Whereas for larger streams, where serialization latency(Serialization delay is the time it takes for a unit of data, such as a packet, to be serialized for transmission on a narrow serial channel such as a cable. Serialization delay is dependent on size, which means that longer packets experience longer delays over a given network path.) is dominant FEC(Forward Error Correction) redundancy will be eliminated for most packets of the stream.
 
-## Congestion Avoidance
+### Congestion Avoidance
 
 QUIC plans to handle packets losses analogues to the way TCP handles these losses. An addition that QUIC protocol proposes is to use the bandwidth estimator that estimates the available bandwidth of the channel. Then QUIC takes precaution to ensure that pacing packets do not exceed the bandwidth that is predicted by the bandwidth estimator. Hence, obtaining smoother range of bandwidth transmissions rates, and a much faster tracking of available bandwidth.
 
@@ -34,6 +34,26 @@ The adjustment made to the sender’s transmission rate will be similar to what 
 * Not dominate flows (impeding TCP activity)
 * Not relinquishing control (allowing TCP to dominate utilization).
 
+### Attack Mitigation for Optimistic ACK Attacks
+
+**Problem of DOS attacks**
+A malformed or potentially malicious client consistently acknowledges packets, even including ones that were not truly received. QUIC protocol depends on the receiver to calculate the potential bandwidth and as a result DOS attack is possible by a single rougue client that misleads the server.
+
+**Proposed solution by QUIC protocol**
+The client should not be allowed to mislead the server by giving a proof to the server of it successfully receiving a packet.
+
+**How does QUIC enforce the above?**
+* Probabilistic proof of receipt:
+
+Each packet will include approximately one bit of entropy. This is an unpredictable bit, which is present in the encrypted payload.
+
+Each QUIC ACK, will contain a commutative checksum (i.e., a checksum that is not dependent on the order in which the checksum is created).
+
+The checksum will be 8 bits in length, and will include the entropy from all the packets that the receiver asserts it has received.
+
+**If a server ever detects a mistaken checksum, it will presume that the cause is a malformed receiver, and will terminate the connection.**
+ 
+ 
 
 
 
