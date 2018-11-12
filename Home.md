@@ -13,3 +13,5 @@ We have tried to summarize the [QUIC design document and specification](https://
         * [Connection Establishment and Resumption](https://github.com/omkarprabhu-98/quic/wiki/Connection-Establishment-and-Resumption)
     * [Steady State](https://github.com/omkarprabhu-98/quic/wiki/Steady-State)
 * Protocol Details
+    * [TLS 1.3 in QUIC](https://github.com/omkarprabhu-98/quic/wiki/Transport-Layer-Security-(TLS)-in-QUIC) 
+
